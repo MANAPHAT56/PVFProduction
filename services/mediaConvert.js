@@ -2,6 +2,8 @@ const { mediaConvert, config } = require('../config/aws');
 
 // สร้าง MediaConvert Job สำหรับ HLS
 const createMediaConvertJob = async (inputS3Path, outputS3Path, videoId) => {
+	 console.log("MediaConvert Endpoint:", config.mediaConvertEndpoint);
+ console.log("MediaConvert Region:", process.env.AWS_REGION || 'ap-southeast-1');
   const jobSettings = {
     Role: config.mediaConvertRole,
     Settings: {

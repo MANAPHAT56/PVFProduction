@@ -8,7 +8,7 @@ const s3 = new S3Client({ region: "ap-southeast-1" });
 async function generatePresignedUploadUrl(videoId, fileName, fileSize, contentType) {
   const ext = fileName.split(".").pop();
   const key = `uploads/${videoId}/original.${ext}`;
-  
+      console.log(s3.config.region+" maatataatat"); // ต้องได้ ap-southeast-1
   const command = new PutObjectCommand({
     Bucket: config.uploadsBucket,
     Key: key,
